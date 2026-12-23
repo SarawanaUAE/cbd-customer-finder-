@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Private CBD credit-card sales lead manager for Android.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>CBD AI Customer Finder</title>
+<style>
+:root{--navy:#10243a;--gold:#c7a45b;--bg:#f2f5f8;--ink:#182738;--muted:#647487;--line:#dce3eb;--green:#137a55;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:17px 16px 15px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0 0 4px}header p{font-size:12px;margin:0;color:#d7e1eb}
+main{max-width:850px;margin:auto;padding:12px 12px 36px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.stat,.card{background:white;border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:3px 0 10px;position:sticky;top:65px;background:var(--bg);z-index:4}
+nav button{border:1px solid var(--line);border-radius:22px;background:white;color:var(--navy);padding:9px 13px;white-space:nowrap}
+nav button.active{background:var(--navy);color:white}
+.card{margin:0 0 11px}.card h2{font-size:17px;margin:0 0 11px}
+label{display:block;font-size:12px;font-weight:700;color:#536174;margin:10px 0 5px}
+input,select,textarea{width:100%;min-height:43px;border:1px solid #cbd5df;border-radius:9px;padding:10px;font:16px inherit;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;cursor:pointer}.primary{background:var(--navy);color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:700;min-height:44px}
+.secondary{background:white;color:var(--navy);border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-height:42px}
+.danger{color:var(--red);border:1px solid #e5c7c7;background:white;border-radius:8px;padding:8px}
+.full{width:100%;margin-top:12px}.muted,.note{font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}.lead{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;background:#fff}
+.top{display:flex;justify-content:space-between;gap:8px}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#eaf0f6}
+.lead p{margin:5px 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.result{background:#f3f6f9;border-radius:9px;padding:12px;white-space:pre-wrap;line-height:1.5;margin-top:10px}
+.ok{color:var(--green)}.err{color:var(--red)}.bar{height:8px;background:#e8edf2;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><h1>CBD AI Customer Finder</h1><p>Standalone personal sales CRM · UAE · Offline-ready</p></header>
+<main>
+<div class="stats">
+ <div class="stat"><small>Total leads</small><strong id="total">0</strong></div>
+ <div class="stat"><small>Follow-ups due</small><strong id="due">0</strong></div>
+ <div class="stat"><small>Submitted</small><strong id="submitted">0</strong></div>
+ <div class="stat"><small>Approved</small><strong id="approved">0</strong></div>
+</div>
+<nav>
+ <button class="active" data-tab="leads">Leads</button><button data-tab="qualify">Qualification</button>
+ <button data-tab="reply">WhatsApp AI</button><button data-tab="follow">Follow-ups</button>
+ <button data-tab="commission">Commission</button><button data-tab="data">Backup & Settings</button>
+</nav>
+
+<section id="tab-leads">
+ <div class="card">
+  <h2>Add customer lead</h2>
+  <form id="leadForm">
+   <label>Customer name *</label><input name="name" maxlength="120" required placeholder="Name shared by customer">
+   <div class="grid"><div><label>Company</label><input name="company" placeholder="Employer"></div><div><label>Profession</label><input name="profession" placeholder="Nurse, Engineer..."></div></div>
+   <div class="grid"><div><label>Employment type</label><select name="employment"><option>Employee</option><option>Self-employed</option><option>Business owner / Partner</option></select></div>
+   <div><label>Emirate</label><select name="emirate"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></div></div>
+   <div class="grid"><div><label>Monthly income (AED) *</label><input name="income" type="number" min="1" step=".01" required></div><div><label>Monthly debt / EMIs (AED) *</label><input name="debt" type="number" min="0" step=".01" value="0" required></div></div>
+   <div class="grid"><div><label>CBD product</label><select name="product"><option>CBD One</option><option>CBD Super Saver</option><option>CBD Visa Infinite</option><option>Not decided</option></select></div><div><label>Lead source</label><select name="source"><option>LinkedIn</option><option>Referral</option><option>Existing customer</option><option>Walk-in</option><option>Other</option></select></div></div>
+   <label>Customer agreed to be contacted? *</label><select name="consent" required><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option></select>
+   <div class="grid"><div><label>Status</label><select name="status"><option>New enquiry</option><option>Contacted</option><option>Interested</option><option>Documents pending</option><option>Application submitted</option><option>Approved</option><option>Declined</option><option>Not interested</option></select></div><div><label>Follow-up date</label><input name="follow" type="date"></div></div>
+   <label>Notes (no sensitive ID/card data)</label><textarea name="notes" maxlength="1000" placeholder="Customer's requested next step"></textarea>
+   <button class="primary full" type="submit">Save lead on this device</button>
+  </form><div id="saveMsg" class="muted" role="status"></div>
+ </div>
+ <div class="card"><h2>Saved leads</h2><input id="search" placeholder="Search customer, company, status..."><div id="leadList"></div></div>
+</section>
+
+<section id="tab-qualify" class="hidden">
+ <div class="card"><h2>Initial DBR estimate</h2>
+  <label>Monthly income (AED)</label><input id="qi" type="number" min="1" value="5000">
+  <label>Monthly debt payments / EMIs (AED)</label><input id="qd" type="number" min="0" value="0">
+  <button class="primary full" id="qbtn">Calculate DBR</button><div id="qresult" class="result">Enter income and debt payments.</div>
+  <p class="note">Formula: monthly debt payments ÷ monthly income × 100. This is an indicative estimate, not a CBD eligibility decision. Include relevant obligations and verify current bank policy.</p>
+ </div>
+</section>
+
+<section id="tab-reply" class="hidden">
+ <div class="card"><h2>WhatsApp reply assistant</h2>
+  <label>Customer name (optional)</label><input id="rname" placeholder="First name">
+  <label>CBD product</label><select id="rproduct"><option>CBD One</option><option>CBD Super Saver</option><option>CBD Visa Infinite</option></select>
+  <label>Message purpose</label><select id="rtype"><option value="intro">First introduction</option><option value="follow">Follow-up after no response</option><option value="docs">Documents reminder</option><option value="interested">Customer is interested</option><option value="delay">Customer is delaying</option></select>
+  <button class="primary full" id="makeReply">Generate message</button><div id="replyResult" class="result hidden"></div>
+  <div class="actions"><button class="secondary" id="copyReply">Copy</button><button class="secondary" id="openWa">Open WhatsApp</button></div>
+  <p class="note">This standalone version uses built-in reviewed templates. It does not send messages automatically or connect to private WhatsApp data.</p>
+ </div>
+</section>
+
+<section id="tab-follow" class="hidden"><div class="card"><h2>Follow-up tracker</h2><p class="note">Upcoming and overdue follow-ups appear here.</p><div id="followList"></div></div></section>
+
+<section id="tab-commission" class="hidden">
+ <div class="card"><h2>Commission calculator</h2>
+  <label>Gross commission per approved card (AED)</label><input id="gross" type="number" min="0" value="400">
+  <label>Holdback (%)</label><input id="hold" type="number" min="0" max="100" value="20">
+  <label>Number of approved cards</label><input id="count" type="number" min="0" value="1">
+  <button class="primary full" id="calc">Calculate</button><div id="commResult" class="result">Estimated result appears here.</div>
+  <p class="note">Illustrative only. Confirm your employer's current incentive and payout rules.</p>
+ </div>
+</section>
+
+<section id="tab-data" class="hidden">
+ <div class="card"><h2>Data backup and restore</h2>
+  <p class="note">Leads are saved in this browser on this device using IndexedDB. Export backups regularly. Clearing browser storage or uninstalling/resetting the browser may remove local data.</p>
+  <button class="primary full" id="export">Export backup (JSON)</button>
+  <label>Restore from backup JSON</label><input type="file" id="restoreFile" accept=".json,application/json">
+  <button class="secondary full" id="exportCsv">Export leads (CSV)</button>
+  <hr><h2>App information</h2><p class="note" id="storageState">Checking local database...</p>
+  <button class="danger full" id="deleteAll">Delete all local leads</button>
+ </div>
+</section>
+<footer class="note" style="padding:8px 3px">Private local CRM. Store only necessary customer details with consent. Do not store Emirates ID, passport copies, full card numbers, CVV, PINs, passwords or bank login details.</footer>
+</main>
+<script>
+const DB_NAME='CBDCustomerFinderDB', STORE='leads', DB_VERSION=1;
+let db, cachedLeads=[], currentReply='';
+const $=id=>document.getElementById(id);
+const statuses=['New enquiry','Contacted','Interested','Documents pending','Application submitted','Approved','Declined','Not interested'];
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE);}
+function allLeads(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.createdAt-a.createdAt));r.onerror=()=>reject(r.error);});}
+function putLead(v){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(v);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function deleteLead(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function clean(v){return String(v??'').trim();}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+async function refresh(){
+ cachedLeads=await allLeads();
+ $('total').textContent=cachedLeads.length;
+ $('due').textContent=cachedLeads.filter(x=>x.follow&&x.follow<=todayISO()&&!['Approved','Declined','Not interested'].includes(x.status)).length;
+ $('submitted').textContent=cachedLeads.filter(x=>x.status==='Application submitted').length;
+ $('approved').textContent=cachedLeads.filter(x=>x.status==='Approved').length;
+ renderLeads();renderFollowups();
+}
+function renderLeads(){
+ const q=clean($('search').value).toLowerCase();
+ const items=cachedLeads.filter(l=>(l.name+' '+l.company+' '+l.status+' '+l.profession).toLowerCase().includes(q));
+ $('leadList').innerHTML=items.length?items.map(cardHTML).join(''):'<p class="muted">No saved leads yet.</p>';
+}
+function cardHTML(l){
+ return `<article class="lead"><div class="top"><b>${esc(l.name)}</b><span class="tag">${esc(l.status)}</span></div>
+ <p>${esc(l.company)} · ${esc(l.profession)} · ${esc(l.product)}</p><p>Income AED ${Number(l.income).toLocaleString()} · DBR ${Number(l.dbr).toFixed(1)}% · Follow-up ${esc(l.follow||'not set')}</p>
+ <label>Update status</label><select id="s-${esc(l.id)}">${statuses.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select>
+ <label>Next follow-up date</label><input type="date" id="f-${esc(l.id)}" value="${esc(l.follow||'')}">
+ <div class="actions"><button class="secondary" onclick="updateOne('${esc(l.id)}')">Save update</button><button class="danger" onclick="removeOne('${esc(l.id)}')">Delete</button></div></article>`;
+}
+function renderFollowups(){
+ const list=cachedLeads.filter(l=>l.follow&&!['Approved','Declined','Not interested'].includes(l.status)).sort((a,b)=>a.follow.localeCompare(b.follow));
+ $('followList').innerHTML=list.length?list.map(l=>`<div class="lead"><div class="top"><b>${esc(l.name)}</b><span class="tag">${esc(l.status)}</span></div><p>${esc(l.company)} · ${esc(l.product)}</p><p>Follow-up: <b>${esc(l.follow)}</b> ${l.follow<todayISO()?'<span class="err">Overdue</span>':l.follow===todayISO()?'<span class="ok">Due today</span>':''}</p><button class="secondary" onclick="document.querySelector('[data-tab=leads]').click();$('search').value='${esc(l.name)}';renderLeads()">Open lead</button></div>`).join(''):'<p class="muted">No follow-ups scheduled.</p>';
+}
+window.updateOne=async id=>{const l=cachedLeads.find(x=>x.id===id);if(!l)return;l.status=$('s-'+id).value;l.follow=$('f-'+id).value;l.updatedAt=Date.now();await putLead(l);await refresh();};
+window.removeOne=async id=>{if(confirm('Delete this lead from this device?')){await deleteLead(id);await refresh();}};
+$('leadForm').addEventListener('submit',async e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
+ if(d.consent!=='yes'){ $('saveMsg').textContent='Do not save a prospect unless they agreed to be contacted.';$('saveMsg').className='muted err';return;}
+ const income=Number(d.income),debt=Number(d.debt);
+ if(!(income>0)||debt<0||!Number.isFinite(income)||!Number.isFinite(debt)){alert('Enter valid income and debt values.');return;}
+ const lead={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),createdAt:Date.now(),name:clean(d.name),company:clean(d.company),profession:clean(d.profession),employment:clean(d.employment),emirate:d.emirate,income,debt,dbr:debt/income*100,product:d.product,source:d.source,consent:true,status:d.status,follow:d.follow,notes:clean(d.notes)};
+ await putLead(lead);e.target.reset();$('saveMsg').textContent='Saved on this device.';$('saveMsg').className='muted ok';await refresh();
+});
+$('search').addEventListener('input',renderLeads);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('tab-'+b.dataset.tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='follow')renderFollowups();}));
+$('qbtn').onclick=()=>{const i=Number($('qi').value),d=Number($('qd').value);if(i<=0||d<0){$('qresult').textContent='Enter valid amounts.';return;}const p=d/i*100;$('qresult').innerHTML=`Estimated DBR: <b>${p.toFixed(1)}%</b><div class="bar"><span style="width:${Math.min(100,p)}%"></span></div><p>${p>50?'Above the commonly used 50% reference benchmark. Review obligations and bank policy.':'At or below the commonly used 50% reference benchmark. Other eligibility checks still apply.'}</p>`;};
+const templates={
+ intro:(n,p)=>`Hi${n?' '+n:''}, I’m sharing information about the ${p} credit card from Commercial Bank of Dubai (CBD). I can explain the features, eligibility requirements and application process. Would you like me to share the details?`,
+ follow:(n,p)=>`Hi${n?' '+n:''}, I’m following up on the ${p} information I shared. Please let me know if you would like to discuss the details. No pressure.`,
+ docs:(n,p)=>`Hi${n?' '+n:''}, a gentle reminder about the documents for your ${p} application. Please let me know if you need clarification on any requirement.`,
+ interested:(n,p)=>`Hi${n?' '+n:''}, thank you for your interest in the ${p}. I can guide you through the features and application requirements. Final approval is subject to the bank’s assessment and applicable terms.`,
+ delay:(n,p)=>`Hi${n?' '+n:''}, I understand you may be busy. Would you prefer that I contact you another day regarding the ${p}?`
+};
+$('makeReply').onclick=()=>{currentReply=templates[$('rtype').value](clean($('rname').value),$('rproduct').value);$('replyResult').textContent=currentReply;$('replyResult').classList.remove('hidden');};
+$('copyReply').onclick=async()=>{if(!currentReply)return alert('Generate a message first.');try{await navigator.clipboard.writeText(currentReply);alert('Copied.');}catch(e){alert('Select and copy the message manually.');}};
+$('openWa').onclick=()=>{if(!currentReply)return alert('Generate a message first.');window.open('https://wa.me/?text='+encodeURIComponent(currentReply),'_blank','noopener');};
+$('calc').onclick=()=>{const g=Math.max(0,Number($('gross').value)),h=Math.min(100,Math.max(0,Number($('hold').value))),c=Math.max(0,Math.floor(Number($('count').value)));const gross=g*c,held=gross*h/100;$('commResult').innerHTML=`Gross: <b>AED ${gross.toFixed(2)}</b><br>Holdback: AED ${held.toFixed(2)}<br><b>Estimated net: AED ${(gross-held).toFixed(2)}</b><br>Net per card: AED ${(g*(1-h/100)).toFixed(2)}`;};
+function download(filename,content,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('export').onclick=async()=>download('cbd-customer-backup-'+todayISO()+'.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),leads:await allLeads()},null,2),'application/json');
+$('exportCsv').onclick=async()=>{const rows=await allLeads(),cols=['name','company','profession','employment','emirate','income','debt','dbr','product','source','status','follow','notes'];const csv=[cols.join(','),...rows.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');download('cbd-leads-'+todayISO()+'.csv',csv,'text/csv');};
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.leads))throw Error('Backup does not contain a leads list.');for(const l of obj.leads){if(!l.id||!l.name)continue;await putLead(l);}await refresh();alert('Backup restored. Existing matching IDs were updated.');}catch(err){alert('Could not restore: '+err.message);}e.target.value='';};
+$('deleteAll').onclick=async()=>{if(!confirm('Permanently delete every lead stored in this browser? Export a backup first.'))return;const r=tx('readwrite').clear();r.onsuccess=async()=>{await refresh();alert('Local leads deleted.');};};
+(async()=>{try{db=await openDB();$('storageState').textContent='Local database is ready. Leads stay in this browser on this device.';await refresh();}catch(e){$('storageState').textContent='Database error: '+e.message;}})();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
